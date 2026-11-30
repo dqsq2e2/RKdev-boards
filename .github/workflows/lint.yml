@@ -29,6 +29,7 @@ jobs:
           - {board: aiui-3588, profile: emmc}
           - {board: aiot-3588a2, profile: emmc}
           - {board: bearkey-bq3588c, profile: emmc}
+          - {board: seavo-cb-a01-a, profile: emmc}
     steps:
       - uses: actions/checkout@v4
         with:

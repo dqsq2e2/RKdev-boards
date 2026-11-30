@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "board_id": "seavo-cb-a01-a",
+  "revision": "v1",
+  "name": "SEAVO CB-A01-A",
+  "soc": "rk3588",
+  "compatible": "seavo,cb-a01-a",
+  "default_profile": "emmc",
+  "firmware": {
+    "ddr": {
+      "url": "https://raw.githubusercontent.com/rockchip-linux/rkbin/4864ee05356b46444518e62f7214cadbc5e7ee03/bin/rk35/rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.21.bin",
+      "sha256": "ae96f7ddbc6ffa891ab24708e71930cb2968cfa7a2a0972fdc0cacd6891e4f95"
+    },
+    "bl31": {
+      "url": "https://raw.githubusercontent.com/rockchip-linux/rkbin/4864ee05356b46444518e62f7214cadbc5e7ee03/bin/rk35/rk3588_bl31_v1.54.elf",
+      "sha256": "4d111f0c793035dba84b65cfa741665814ae134af8243c3bb8a87d55a0937bc3"
+    }
+  },
+  "profiles": {
+    "emmc": {
+      "uboot": {
+        "config": "uboot.config",
+        "dts": "rk3588-seavo-cb-a01-a.dts",
+        "overlay": "uboot-overlay"
+      },
+      "linux": {
+        "config": "linux.config",
+        "dts": "rk3588-seavo-cb-a01-a.dts",
+        "overlay": "linux-overlay",
+        "patches": [
+          "linux-patches/0001-register-hdmi2-output.patch",
+          "linux-patches/0002-initialize-dsi2-phy-before-power-on.patch"
+        ]
+      },
+      "boot_fallback": "loader",
+      "device": "/dev/mmcblk0",
+      "capacity": 536870912,
+      "loader": {"offset": 32768, "length": 16744448, "format": "rockchip-sd"},
+      "environment": {"offsets": [16777216, 16908288], "size": 131072},
+      "recovery": {"offset": 33554432, "length": 234863616, "label": "CB_A01_A_REC", "partition": 1},
+      "system": {"offset": 268435456, "label": "CB_A01_A_SYS"},
+      "boot_order": ["usb", "sd", "nvme", "emmc"],
+      "recovery_args": "console=ttyS2,1500000n8 consoleblank=0 earlycon=uart8250,mmio32,0xfeb50000 loglevel=5 cma=128M",
+      "key": {"type": "adc", "action": "maskrom", "channel": 1, "minimum": 0, "maximum": 128, "samples": 5, "delay_ms": 20},
+      "firmware": {
+        "rtw88/rtw8821c_fw.bin": {
+          "url": "https://raw.githubusercontent.com/armbian/firmware/db8cc456dad5ad511b04f8a5130acda392cad20b/rtw88/rtw8821c_fw.bin",
+          "sha256": "2ef409bc418549fcf294061dd0cae1fc22fd9da79b60524950b25de18732f3f0"
+        },
+        "rtl_nic/rtl8168h-2.fw": {
+          "url": "https://raw.githubusercontent.com/armbian/firmware/db8cc456dad5ad511b04f8a5130acda392cad20b/rtl_nic/rtl8168h-2.fw",
+          "sha256": "0b4beab008e308f28296c13188ee23edfeff7d865e398a7ade170495c8cec7e6"
+        }
+      },
+      "release_url": "https://api.github.com/repos/dqsq2e2/RKdev-boards/releases"
+    }
+  },
+  "rootfs_overlay": "rootfs",
+  "rootfs_packages": ["dnsmasq", "hostapd", "iproute2", "iptables-legacy", "iw", "openssh-server", "openssh-sftp-server", "wireless-regdb", "wpa_supplicant"]
+}

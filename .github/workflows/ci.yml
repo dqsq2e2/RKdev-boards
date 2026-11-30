@@ -15,6 +15,7 @@ on:
           - aiui-3588
           - aiot-3588a2
           - bearkey-bq3588c
+          - seavo-cb-a01-a
       profile:
         description: 启动介质（default 使用板包默认值）
         type: choice

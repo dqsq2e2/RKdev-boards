@@ -1,0 +1,52 @@
+--- a/drivers/gpu/drm/rockchip/dw-mipi-dsi2-rockchip.c
++++ b/drivers/gpu/drm/rockchip/dw-mipi-dsi2-rockchip.c
+@@ -68,6 +68,7 @@ struct dw_mipi_dsi2_rockchip {
+ 
+ 	struct regmap *grf_regmap;
+ 	struct phy *phy;
++	bool phy_powered;
+ 	union phy_configure_opts phy_opts;
+ 
+ 	struct dw_mipi_dsi2 *dmd;
+@@ -104,21 +105,34 @@ static void dw_mipi_dsi2_phy_power_on(void *priv_data)
+ 	struct dw_mipi_dsi2_rockchip *dsi2 = priv_data;
+ 	int ret;
+ 
++	ret = phy_init(dsi2->phy);
++	if (ret) {
++		dev_err(dsi2->dev, "Failed to initialize PHY: %d\n", ret);
++		return;
++	}
++
+ 	ret = phy_set_mode(dsi2->phy, PHY_MODE_MIPI_DPHY);
+-	if (ret) {
+-		dev_err(dsi2->dev, "Failed to set phy mode: %d\n", ret);
+-		return;
+-	}
++	if (!ret)
++		ret = phy_configure(dsi2->phy, &dsi2->phy_opts);
++	if (!ret)
++		ret = phy_power_on(dsi2->phy);
++	if (ret) {
++		dev_err(dsi2->dev, "Failed to power on PHY: %d\n", ret);
++		phy_exit(dsi2->phy);
++		return;
++	}
+ 
+-	phy_configure(dsi2->phy, &dsi2->phy_opts);
+-	phy_power_on(dsi2->phy);
++	dsi2->phy_powered = true;
+ }
+ 
+ static void dw_mipi_dsi2_phy_power_off(void *priv_data)
+ {
+ 	struct dw_mipi_dsi2_rockchip *dsi2 = priv_data;
+ 
+-	phy_power_off(dsi2->phy);
++	if (dsi2->phy_powered && !phy_power_off(dsi2->phy)) {
++		phy_exit(dsi2->phy);
++		dsi2->phy_powered = false;
++	}
+ }
+ 
+ static int

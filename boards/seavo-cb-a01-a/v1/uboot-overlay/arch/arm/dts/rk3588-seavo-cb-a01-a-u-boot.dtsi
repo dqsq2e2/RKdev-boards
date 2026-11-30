@@ -1,0 +1,35 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+#include "rk3588-u-boot.dtsi"
+
+&gpio0 {
+	bootph-pre-ram;
+};
+
+&gpio1 {
+	/* Leave the internal radio off during U-Boot USB storage discovery. */
+	wifi-enable-hog {
+		/delete-property/ output-high;
+		output-low;
+	};
+};
+
+&saradc {
+	/delete-property/ vref-supply;
+	vdd-microvolts = <1800000>;
+};
+
+&sdmmc {
+	/delete-property/ vqmmc-supply;
+};
+
+&sd_s0_pwr {
+	bootph-pre-ram;
+};
+
+&vcc_3v3_sd_s0 {
+	bootph-pre-ram;
+};
+
+&vop {
+	u-boot,hdmi = <&hdmi0>;
+};

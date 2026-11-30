@@ -1,0 +1,27 @@
+--- a/drivers/gpu/drm/panel/Kconfig
++++ b/drivers/gpu/drm/panel/Kconfig
+@@ -1023,6 +1023,14 @@ config DRM_PANEL_EDP
+ 	  that it can be automatically turned off when the panel goes into a
+ 	  low power state.
+ 
++config DRM_PANEL_SEAVO_CB_A01_A_HDMI2
++	tristate "SEAVO CB-A01-A fixed HDMI2 output"
++	depends on OF && DRM_MIPI_DSI
++	select VIDEOMODE_HELPERS
++	help
++	  Drive the board's DSI-connected HDMI bridge at its fixed
++	  1920x1080 mode.
++
+ config DRM_PANEL_SIMPLE
+ 	tristate "support for simple panels (other than eDP ones)"
+ 	depends on OF
+--- a/drivers/gpu/drm/panel/Makefile
++++ b/drivers/gpu/drm/panel/Makefile
+@@ -11,6 +11,7 @@
+ obj-$(CONFIG_DRM_PANEL_BOE_TV101WUM_NL6) += panel-boe-tv101wum-nl6.o
+ obj-$(CONFIG_DRM_PANEL_DSI_CM) += panel-dsi-cm.o
+ obj-$(CONFIG_DRM_PANEL_LVDS) += panel-lvds.o
++obj-$(CONFIG_DRM_PANEL_SEAVO_CB_A01_A_HDMI2) += panel-seavo-cb-a01-a-hdmi2.o
+ obj-$(CONFIG_DRM_PANEL_SIMPLE) += panel-simple.o
+ obj-$(CONFIG_DRM_PANEL_EDP) += panel-edp.o
+ obj-$(CONFIG_DRM_PANEL_EBBG_FT8719) += panel-ebbg-ft8719.o

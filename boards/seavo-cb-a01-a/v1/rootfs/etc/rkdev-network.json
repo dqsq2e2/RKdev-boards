@@ -1,0 +1,17 @@
+{
+  "ports": [
+    {"id": "gmac0", "label": "GMAC0", "device_path": "/fe1b0000.ethernet"},
+    {"id": "gmac1", "label": "GMAC1", "device_path": "/fe1c0000.ethernet"},
+    {"id": "gmac2", "label": "LAN3 (J_LAN1)", "device_path": "/a41000000.pcie"},
+    {"id": "wifi", "label": "RTL8821CU Wi-Fi", "device_path": "/fc800000.usb", "wireless": true}
+  ],
+  "defaults": {
+    "wan": {"port": "gmac1", "mode": "dhcp", "address": "", "gateway": "", "dns": []},
+    "lan": {"ports": ["gmac0", "gmac2"], "address": "192.168.88.1/24", "dhcp": true, "start": "192.168.88.100", "end": "192.168.88.200", "nat": false},
+    "wifi": {"mode": "ap", "ssid": "CB-A01-A-Recovery", "band": "2.4", "channel": 6}
+  },
+  "station": true,
+  "ap_bands": ["2.4", "5"],
+  "iptables": "iptables-legacy",
+  "store_offset": 25165824
+}
