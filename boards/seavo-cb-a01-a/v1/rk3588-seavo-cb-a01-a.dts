@@ -2,6 +2,7 @@
 /dts-v1/;
 
 #include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/clock/rockchip,rk3588-cru.h>
 #include <dt-bindings/interrupt-controller/irq.h>
 #include <dt-bindings/pinctrl/rockchip.h>
 #include <dt-bindings/soc/rockchip,vop2.h>
@@ -90,6 +91,10 @@
 &dsi1 {
 	#address-cells = <1>;
 	#size-cells = <0>;
+	/* Use GPLL for reliable DSI1 video after a standalone boot. */
+	assigned-clocks = <&cru CLK_DSIHOST1>;
+	assigned-clock-parents = <&cru PLL_GPLL>;
+	assigned-clock-rates = <396000000>;
 	status = "okay";
 
 	/* The on-board LT9611 receives a fixed 1080p60 stream from DSI1. */
@@ -272,8 +277,8 @@
 &sdhci {
 	bus-width = <8>;
 	max-frequency = <200000000>;
-	mmc-hs400-1_8v;
-	mmc-hs400-enhanced-strobe;
+	mmc-hs200-1_8v;
+	/delete-property/ supports-cqe;
 	no-sd;
 	no-sdio;
 	non-removable;
