@@ -57,8 +57,23 @@
 		regulator-name = "vcc5v0_usb";
 		regulator-min-microvolt = <5000000>;
 		regulator-max-microvolt = <5000000>;
+		gpio = <&gpio1 RK_PC0 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+		regulator-boot-on;
 		regulator-always-on;
 		vin-supply = <&vcc12v_dcin>;
+	};
+
+	vcc5v0_otg: regulator-vcc5v0-otg {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc5v0_otg";
+		regulator-min-microvolt = <5000000>;
+		regulator-max-microvolt = <5000000>;
+		gpio = <&gpio1 RK_PA6 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+		regulator-boot-on;
+		regulator-always-on;
+		vin-supply = <&vcc5v0_sys>;
 	};
 
 	vcc_1v1_nldo_s3: regulator-vcc-1v1-nldo-s3 {
@@ -365,7 +380,7 @@
 };
 
 &u2phy0 { status = "okay"; };
-&u2phy0_otg { status = "okay"; };
+&u2phy0_otg { phy-supply = <&vcc5v0_otg>; status = "okay"; };
 &u2phy1 { status = "okay"; };
 &u2phy1_otg { phy-supply = <&vcc5v0_usb>; status = "okay"; };
 &u2phy2 { status = "okay"; };
@@ -381,7 +396,7 @@
 &usbdp_phy1 { status = "okay"; };
 
 &usb_host0_xhci {
-	dr_mode = "peripheral";
+	dr_mode = "host";
 	status = "okay";
 };
 

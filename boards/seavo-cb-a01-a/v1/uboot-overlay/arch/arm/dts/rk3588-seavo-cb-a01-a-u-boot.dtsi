@@ -11,6 +11,26 @@
 		/delete-property/ output-high;
 		output-low;
 	};
+
+	usb0-vbus-off-hog {
+		gpio-hog;
+		gpios = <RK_PA6 GPIO_ACTIVE_HIGH>;
+		output-low;
+		line-name = "usb0-vbus-off";
+	};
+};
+
+/* Keep USB0 available for RockUSB in U-Boot. Linux uses it as a host. */
+&usb_host0_xhci {
+	dr_mode = "peripheral";
+};
+
+&u2phy0_otg {
+	/delete-property/ phy-supply;
+};
+
+&vcc5v0_otg {
+	status = "disabled";
 };
 
 &saradc {
