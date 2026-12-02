@@ -1,0 +1,76 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+#include "rk3588-firefly-itx-3588j.dts"
+
+/ {
+	aliases {
+		mmc1 = &sdmmc;
+	};
+
+	leds {
+		pinctrl-names = "default";
+		pinctrl-0 = <&sys_led_pin>;
+
+		led-0 {
+			color = <LED_COLOR_ID_ORANGE>;
+			function = LED_FUNCTION_POWER;
+			gpios = <&gpio1 RK_PB3 GPIO_ACTIVE_HIGH>;
+			default-state = "on";
+		};
+	};
+
+	vcc3v3_sdcard: regulator-vcc3v3-sdcard {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc3v3_sdcard";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		gpio = <&pca9555 13 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+		regulator-boot-on;
+	};
+};
+
+&hdmi1 {
+	frl-enable-gpios = <&gpio3 RK_PD0 GPIO_ACTIVE_LOW>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&hdmim2_tx1_cec &hdmim0_tx1_hpd &hdmim1_tx1_scl
+		     &hdmim1_tx1_sda>;
+	status = "okay";
+};
+
+&hdptxphy1 {
+	status = "okay";
+};
+
+&pcie2x1l0 {
+	/* Wi-Fi is initialized when the recovery kernel starts. */
+	status = "disabled";
+};
+
+&sata0 {
+	phy-names = "sata-phy";
+	phys = <&combphy0_ps PHY_TYPE_SATA>;
+};
+
+&sata1 {
+	status = "disabled";
+};
+
+&sata2 {
+	status = "disabled";
+};
+
+&sdmmc {
+	bus-width = <4>;
+	cap-sd-highspeed;
+	disable-wp;
+	max-frequency = <50000000>;
+	no-mmc;
+	no-sdio;
+	vmmc-supply = <&vcc3v3_sdcard>;
+	status = "okay";
+};
+
+&usb_host2_xhci {
+	/* The separate WWAN USB3 controller is unused by U-Boot. */
+	status = "disabled";
+};

@@ -10,6 +10,7 @@ RKdev 的 Rockchip 板包和固件发布仓库。每个板包定义对应主板�
 | LUNZN RK3588 AIUI | [`aiui-3588`](boards/aiui-3588/v1) | eMMC |
 | 视美泰 AIOT-3588A V2.0 | [`aiot-3588a2`](boards/aiot-3588a2/v1) | eMMC |
 | 贝启 BQ3588C | [`bearkey-bq3588c`](boards/bearkey-bq3588c/v1) | eMMC |
+| Firefly ITX-3588J | [`firefly-itx-3588j`](boards/firefly-itx-3588j/v1) | eMMC |
 | 信步 CB-A01-A | [`seavo-cb-a01-a`](boards/seavo-cb-a01-a/v1) | eMMC |
 
 ## 下载固件

@@ -1,0 +1,62 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+#include "rk3588-u-boot.dtsi"
+
+/ {
+	chosen {
+		u-boot,spl-boot-order = "same-as-spl", &sdmmc, &sdhci;
+	};
+};
+
+&gpio1 {
+	bootph-pre-ram;
+
+	atx-poweroff-hog {
+		bootph-pre-ram;
+		gpio-hog;
+		gpios = <RK_PD1 GPIO_ACTIVE_HIGH>;
+		output-low;
+		line-name = "atx-poweroff";
+		pinctrl-names = "default";
+		pinctrl-0 = <&atx_poweroff_pin>;
+	};
+};
+
+&pinctrl {
+	atx-poweroff {
+		bootph-pre-ram;
+
+		atx_poweroff_pin: atx-poweroff-pin {
+			bootph-pre-ram;
+			rockchip,pins = <1 RK_PD1 RK_FUNC_GPIO &pcfg_pull_down>;
+		};
+	};
+};
+
+&saradc {
+	vdd-microvolts = <1800000>;
+	status = "okay";
+};
+
+&sdmmc {
+	/* The board pulls SDMMC_PWREN high before the I2C expander is ready. */
+	/delete-property/ vmmc-supply;
+};
+
+&dp0 {
+	u-boot,typec = <&usbc0>;
+	status = "okay";
+};
+
+&usb_con {
+	altmodes {
+		displayport {
+			svid = /bits/ 16 <0xff01>;
+			vdo = <0x1c46>;
+		};
+	};
+};
+
+&vop {
+	u-boot,hdmi = <&hdmi0 &hdmi1>;
+	u-boot,dp = <&dp0>;
+};

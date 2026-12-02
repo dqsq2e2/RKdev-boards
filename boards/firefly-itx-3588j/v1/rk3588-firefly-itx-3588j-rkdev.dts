@@ -1,0 +1,320 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+#include "rk3588-firefly-itx-3588j.dts"
+
+/ {
+	aliases {
+		mmc1 = &sdmmc;
+	};
+
+	hdmi1-con {
+		compatible = "hdmi-connector";
+		type = "a";
+
+		port {
+			hdmi1_con_in: endpoint {
+				remote-endpoint = <&hdmi1_out_con>;
+			};
+		};
+	};
+
+	leds {
+		pinctrl-names = "default";
+		pinctrl-0 = <&sys_led_pin>;
+
+		led-0 {
+			color = <LED_COLOR_ID_ORANGE>;
+			function = LED_FUNCTION_POWER;
+			gpios = <&gpio1 RK_PB3 GPIO_ACTIVE_HIGH>;
+			default-state = "on";
+		};
+	};
+
+	poweroff {
+		compatible = "gpio-poweroff";
+		pinctrl-names = "default";
+		pinctrl-0 = <&atx_poweroff_pin>;
+		gpios = <&gpio1 RK_PD1 GPIO_ACTIVE_HIGH>;
+		priority = <192>;
+	};
+
+	vcc3v3_sdcard: regulator-vcc3v3-sdcard {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc3v3_sdcard";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		gpio = <&pca9555 13 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+		regulator-boot-on;
+		vin-supply = <&vcc_3v3_s3>;
+	};
+
+	vcc3v8_wwan: regulator-vcc3v8-wwan {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc3v8_wwan";
+		regulator-min-microvolt = <3800000>;
+		regulator-max-microvolt = <3800000>;
+		gpio = <&pca9555 0 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+		regulator-boot-on;
+		regulator-always-on;
+		vin-supply = <&vcc12v_dcin>;
+	};
+
+	vcc_wifi_en: regulator-vcc-wifi-en {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc_wifi_en";
+		gpio = <&gpio0 RK_PC4 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+		pinctrl-names = "default";
+		pinctrl-0 = <&wifi_reg_on>;
+		clocks = <&hym8563>;
+		regulator-boot-on;
+		regulator-always-on;
+		startup-delay-us = <20000>;
+	};
+};
+
+&dp0 {
+	status = "okay";
+};
+
+&dp0_in {
+	dp0_in_vp2: endpoint {
+		remote-endpoint = <&vp2_out_dp0>;
+	};
+};
+
+&dp1 {
+	hpd-gpios = <&gpio1 RK_PA4 GPIO_ACTIVE_HIGH>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&dp1_hpd>;
+	status = "okay";
+};
+
+&dp1_in {
+	dp1_in_vp3: endpoint {
+		remote-endpoint = <&vp3_out_dp1>;
+	};
+};
+
+&fan {
+	cooling-levels = <0 80 140 175 215 255>;
+	pwms = <&pwm15 0 50000 0>;
+	interrupt-parent = <&gpio1>;
+	interrupts = <RK_PD2 IRQ_TYPE_EDGE_FALLING>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&fan_tach>;
+	pulses-per-revolution = <2>;
+};
+
+&hdmi1 {
+	frl-enable-gpios = <&gpio3 RK_PD0 GPIO_ACTIVE_LOW>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&hdmim2_tx1_cec &hdmim0_tx1_hpd &hdmim1_tx1_scl
+		     &hdmim1_tx1_sda &hdmi1_tx_on_h>;
+	status = "okay";
+};
+
+&hdmi1_in {
+	hdmi1_in_vp1: endpoint {
+		remote-endpoint = <&vp1_out_hdmi1>;
+	};
+};
+
+&hdmi1_out {
+	hdmi1_out_con: endpoint {
+		remote-endpoint = <&hdmi1_con_in>;
+	};
+};
+
+&hdptxphy1 {
+	status = "okay";
+};
+
+&mdio0 {
+	reset-gpios = <&gpio3 RK_PC7 GPIO_ACTIVE_LOW>;
+	reset-delay-us = <20000>;
+	reset-post-delay-us = <100000>;
+};
+
+&mdio1 {
+	reset-gpios = <&gpio3 RK_PB7 GPIO_ACTIVE_LOW>;
+	reset-delay-us = <20000>;
+	reset-post-delay-us = <100000>;
+};
+
+&package_thermal {
+	polling-delay = <1000>;
+	polling-delay-passive = <1000>;
+
+	trips {
+		/* Linux drops the trip strictly below its limit, so include 37°C. */
+		fan0: fan0 {
+			temperature = <42000>;
+			hysteresis = <4999>;
+			type = "active";
+		};
+		fan1: fan1 { temperature = <55000>; hysteresis = <2000>; type = "active"; };
+		fan2: fan2 { temperature = <60000>; hysteresis = <2000>; type = "active"; };
+		fan3: fan3 { temperature = <65000>; hysteresis = <2000>; type = "active"; };
+		fan4: fan4 { temperature = <70000>; hysteresis = <2000>; type = "active"; };
+	};
+
+	cooling-maps {
+		map0 { trip = <&fan0>; cooling-device = <&fan 1 1>; };
+		map1 { trip = <&fan1>; cooling-device = <&fan 2 2>; };
+		map2 { trip = <&fan2>; cooling-device = <&fan 3 3>; };
+		map3 { trip = <&fan3>; cooling-device = <&fan 4 4>; };
+		map4 { trip = <&fan4>; cooling-device = <&fan 5 5>; };
+	};
+};
+
+&pcie2x1l0 {
+	vpcie3v3-supply = <&vcc_wifi_en>;
+};
+
+&pinctrl {
+	atx-poweroff {
+		atx_poweroff_pin: atx-poweroff-pin {
+			rockchip,pins = <1 RK_PD1 RK_FUNC_GPIO &pcfg_pull_down>;
+		};
+	};
+
+	fan {
+		fan_tach: fan-tach {
+			rockchip,pins = <1 RK_PD2 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+
+	hdmi {
+		hdmi1_tx_on_h: hdmi1-tx-on-h {
+			rockchip,pins = <3 RK_PD0 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+
+	wifi {
+		wifi_reg_on: wifi-reg-on {
+			rockchip,pins = <0 RK_PC4 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+};
+
+&saradc {
+	vref-supply = <&vcc_1v8_s0>;
+	status = "okay";
+};
+
+&sata0 {
+	/* The onboard JMB575 provides the 2242 socket and four SATA ports. */
+	sata-port@0 {
+		target-supply = <&vcc_sata_pwr_en>;
+	};
+};
+
+&sata1 {
+	/* COMBPHY1 is wired to the onboard Wi-Fi module. */
+	status = "disabled";
+};
+
+&sata2 {
+	/* COMBPHY2 is wired to USB SuperSpeed pins of the WWAN socket. */
+	status = "disabled";
+};
+
+&sdmmc {
+	bus-width = <4>;
+	cap-sd-highspeed;
+	disable-wp;
+	max-frequency = <150000000>;
+	no-mmc;
+	no-sdio;
+	sd-uhs-sdr104;
+	vmmc-supply = <&vcc3v3_sdcard>;
+	vqmmc-supply = <&vccio_sd_s0>;
+	status = "okay";
+};
+
+&spi2 {
+	pmic@0 {
+		/* Keep the GPIO bank powered until the final sys-off handler. */
+		/delete-property/ system-power-controller;
+	};
+};
+
+&tsadc {
+	status = "okay";
+};
+
+&uart6 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart6m1_xfer &uart6m1_ctsn &uart6m1_rtsn>;
+	uart-has-rtscts;
+	status = "okay";
+
+	bluetooth {
+		compatible = "brcm,bcm4345c5";
+		clocks = <&hym8563>;
+		clock-names = "lpo";
+		shutdown-gpios = <&gpio0 RK_PC6 GPIO_ACTIVE_HIGH>;
+		device-wakeup-gpios = <&gpio0 RK_PC5 GPIO_ACTIVE_HIGH>;
+		host-wakeup-gpios = <&gpio0 RK_PA0 GPIO_ACTIVE_HIGH>;
+		max-speed = <1500000>;
+	};
+};
+
+&usb_con {
+	source-pdos = <PDO_FIXED(5000, 2000, PDO_FIXED_USB_COMM)>;
+};
+
+&usb_host2_xhci {
+	/* This DWC3 instance has only the SuperSpeed pair. */
+	maximum-speed = "super-speed";
+	status = "okay";
+};
+
+&usbc0 {
+	connector {
+		altmodes {
+			displayport {
+				svid = /bits/ 16 <0xff01>;
+				vdo = <0x00001c46>;
+			};
+		};
+	};
+};
+
+&usbdp_phy0 {
+	mode-switch;
+};
+
+&vbus5v0_typec_pwr_en {
+	vin-supply = <&vcc5v0_usb>;
+};
+
+&vcc_sata_pwr_en {
+	regulator-min-microvolt = <3300000>;
+	regulator-max-microvolt = <3300000>;
+	startup-delay-us = <5000>;
+	vin-supply = <&vcc12v_dcin>;
+};
+
+&vp1 {
+	vp1_out_hdmi1: endpoint@ROCKCHIP_VOP2_EP_HDMI1 {
+		reg = <ROCKCHIP_VOP2_EP_HDMI1>;
+		remote-endpoint = <&hdmi1_in_vp1>;
+	};
+};
+
+&vp2 {
+	vp2_out_dp0: endpoint@ROCKCHIP_VOP2_EP_DP0 {
+		reg = <ROCKCHIP_VOP2_EP_DP0>;
+		remote-endpoint = <&dp0_in_vp2>;
+	};
+};
+
+&vp3 {
+	vp3_out_dp1: endpoint@ROCKCHIP_VOP2_EP_DP1 {
+		reg = <ROCKCHIP_VOP2_EP_DP1>;
+		remote-endpoint = <&dp1_in_vp3>;
+	};
+};

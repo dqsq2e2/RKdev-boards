@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "board_id": "firefly-itx-3588j",
+  "revision": "v1",
+  "name": "Firefly ITX-3588J",
+  "soc": "rk3588",
+  "compatible": "firefly,itx-3588j",
+  "default_profile": "emmc",
+  "firmware": {
+    "ddr": {
+      "url": "https://raw.githubusercontent.com/rockchip-linux/rkbin/f973f5335bcce3a0459c540e828874303505a5bf/bin/rk35/rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.19.bin",
+      "sha256": "e109f3e283c86ad74b6574f5538b11750dea4cab7668175717aa2af7994c28ef"
+    },
+    "bl31": {
+      "url": "https://raw.githubusercontent.com/rockchip-linux/rkbin/8126eaeac3110595cf21576e6028362ea09cc7c3/bin/rk35/rk3588_bl31_v1.51.elf",
+      "sha256": "2847c82a44aff28f1923eea31567c9cf01a7c4bcec4d3b9be1cbf6fcc965f84b"
+    }
+  },
+  "profiles": {
+    "emmc": {
+      "uboot": {
+        "config": "uboot.config",
+        "dts": "boot/rk3588-firefly-itx-3588j-rkdev.dts",
+        "overlay": "uboot-overlay"
+      },
+      "linux": {
+        "config": "linux.config",
+        "dts": "rk3588-firefly-itx-3588j-rkdev.dts",
+        "patches": [
+          "patches/0001-dw-dp-hpd-gpio.patch",
+          "patches/0002-brcmfmac-probe-error.patch"
+        ]
+      },
+      "boot_fallback": "loader",
+      "device": "/dev/mmcblk0",
+      "capacity": 536870912,
+      "loader": {
+        "offset": 32768,
+        "length": 16744448,
+        "format": "rockchip-sd"
+      },
+      "environment": {
+        "offsets": [
+          16777216,
+          16908288
+        ],
+        "size": 131072
+      },
+      "recovery": {
+        "offset": 33554432,
+        "length": 234863616,
+        "label": "ITX3588J_REC",
+        "partition": 1
+      },
+      "system": {
+        "offset": 268435456,
+        "label": "ITX3588J_SYS"
+      },
+      "boot_order": [
+        "usb",
+        "nvme",
+        "sata",
+        "sd",
+        "emmc"
+      ],
+      "recovery_args": "console=ttyS2,1500000n8 consoleblank=0 earlycon=uart8250,mmio32,0xfeb50000 loglevel=5 cma=128M",
+      "key": {
+        "type": "adc",
+        "channel": 1,
+        "minimum": 0,
+        "maximum": 128,
+        "samples": 5,
+        "delay_ms": 20,
+        "action": "host-or-recovery",
+        "usb_node": "/usb@fc000000",
+        "wait_ms": 2500
+      },
+      "firmware": {
+        "brcm/BCM4362A2.hcd": {
+          "url": "https://raw.githubusercontent.com/Firefly-rk-linux-utils/external-rkwifibt/ed1010e887e904be05f8d78aac3da12b05e8c75c/firmware/broadcom/AP6275_PCIE/bt/BCM4362A2.hcd",
+          "sha256": "3a0a926fa800c121f850ed4f961a1e058a993666d9ee565c1e46dfd596e25567"
+        },
+        "brcm/brcmfmac43752-pcie.bin": {
+          "url": "https://raw.githubusercontent.com/Firefly-rk-linux-utils/external-rkwifibt/ed1010e887e904be05f8d78aac3da12b05e8c75c/firmware/broadcom/AP6275_PCIE/wifi/fw_bcm43752a2_pcie_ag.bin",
+          "sha256": "6a2dbe01e72221defba91a52e158768d973a3c85ca2d881c924379e35ad36b23"
+        },
+        "brcm/brcmfmac43752-pcie.clm_blob": {
+          "url": "https://raw.githubusercontent.com/Firefly-rk-linux-utils/external-rkwifibt/ed1010e887e904be05f8d78aac3da12b05e8c75c/firmware/broadcom/AP6275_PCIE/wifi/clm_bcm43752a2_pcie_ag.blob",
+          "sha256": "d81ba8adc8b3bc0a5589146b31bc318122693d8a116a5028d3fe826556c5a92a"
+        },
+        "brcm/brcmfmac43752-pcie.txt": {
+          "url": "https://raw.githubusercontent.com/Firefly-rk-linux-utils/external-rkwifibt/ed1010e887e904be05f8d78aac3da12b05e8c75c/firmware/broadcom/AP6275PR3/wifi/nvram_ap6275pr3.txt",
+          "sha256": "b4105fbd10c3c4dd2e50d4ecbd74b87f8bab4fd0adcf9f33b7d0d18307ce1a09"
+        },
+        "regulatory.db": {
+          "url": "https://git.kernel.org/pub/scm/linux/kernel/git/sforshee/wireless-regdb.git/plain/regulatory.db?id=68a8f2f89cc58989bf4c1ade4757b2d5b680127e",
+          "sha256": "31b14900eb290e982f52745deaec9b06dcaabb9293baf017c5118bfbef7d0a77"
+        },
+        "regulatory.db.p7s": {
+          "url": "https://git.kernel.org/pub/scm/linux/kernel/git/sforshee/wireless-regdb.git/plain/regulatory.db.p7s?id=68a8f2f89cc58989bf4c1ade4757b2d5b680127e",
+          "sha256": "c142d2782f9ef6962888e92820d290287f0be179b3f388b1d72b541691d39fc2"
+        }
+      },
+      "release_url": "https://api.github.com/repos/dqsq2e2/RKdev-boards/releases"
+    }
+  },
+  "rootfs_overlay": "rootfs",
+  "rootfs_packages": [
+    "dnsmasq",
+    "hostapd",
+    "iproute2",
+    "iptables-legacy",
+    "iw",
+    "wireless-regdb",
+    "wpa_supplicant"
+  ]
+}
