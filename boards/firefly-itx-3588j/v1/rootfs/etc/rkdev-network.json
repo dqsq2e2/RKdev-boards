@@ -2,15 +2,15 @@
   "ports": [
     {"id": "gmac0", "label": "GMAC0 (RTL8211F)", "device_path": "/fe1b0000.ethernet"},
     {"id": "gmac1", "label": "GMAC1 (RTL8211F)", "device_path": "/fe1c0000.ethernet"},
-    {"id": "wifi", "label": "AP6275PR3 Wi-Fi", "device_path": "/fe170000.pcie", "wireless": true}
+    {"id": "wifi", "label": "AP6275PR3 Wi-Fi", "device_path": "/a40800000.pcie", "wireless": true}
   ],
   "defaults": {
     "wan": {"port": "gmac1", "mode": "dhcp", "address": "", "gateway": "", "dns": []},
     "lan": {"ports": ["gmac0"], "address": "192.168.88.1/24", "dhcp": true, "start": "192.168.88.100", "end": "192.168.88.200", "nat": true},
-    "wifi": {"mode": "ap", "ssid": "ITX-3588J-Recovery", "band": "2.4", "channel": 6}
+    "wifi": {"mode": "ap", "ssid": "ITX-3588J-Recovery", "band": "5", "channel": 36}
   },
   "station": true,
-  "ap_bands": ["2.4"],
+  "ap_bands": ["2.4", "5"],
   "iptables": "iptables-legacy",
   "store_offset": 25165824
 }
