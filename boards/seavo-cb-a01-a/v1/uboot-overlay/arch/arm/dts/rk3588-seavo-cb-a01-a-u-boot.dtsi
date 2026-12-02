@@ -52,4 +52,12 @@
 
 &vop {
 	u-boot,hdmi = <&hdmi0>;
+	u-boot,dsi = <&dsi1>;
+};
+
+&dsi1 {
+	bridge@0 {
+		data-lanes = <1 2 3 4>;
+		u-boot,dcs-display-on;
+	};
 };
