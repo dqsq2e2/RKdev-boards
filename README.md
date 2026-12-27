@@ -13,6 +13,7 @@ RKdev 的 Rockchip 板包和固件发布仓库。每个板包定义对应主板�
 | Firefly ITX-3588J | [`firefly-itx-3588j`](boards/firefly-itx-3588j/v1) | eMMC |
 | 信步 CB-A01-A | [`seavo-cb-a01-a`](boards/seavo-cb-a01-a/v1) | eMMC |
 | 创泰丰 CTF3588 | [`ctf3588`](boards/ctf3588/v1) | eMMC |
+| 亿道 TVI2211R | [`tvi2211r`](boards/tvi2211r/v1) | eMMC |
 
 ## 下载固件
 

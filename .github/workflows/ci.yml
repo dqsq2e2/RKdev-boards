@@ -18,6 +18,7 @@ on:
           - firefly-itx-3588j
           - seavo-cb-a01-a
           - ctf3588
+          - tvi2211r
       profile:
         description: 启动介质（default 使用板包默认值）
         type: choice

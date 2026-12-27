@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "board_id": "tvi2211r",
+  "revision": "v1",
+  "name": "Techvision TVI2211R",
+  "soc": "rk3588",
+  "compatible": "techvision,tvi2211r",
+  "default_profile": "emmc",
+  "firmware": {
+    "ddr": {
+      "url": "https://raw.githubusercontent.com/rockchip-linux/rkbin/4864ee05356b46444518e62f7214cadbc5e7ee03/bin/rk35/rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.21.bin",
+      "sha256": "ae96f7ddbc6ffa891ab24708e71930cb2968cfa7a2a0972fdc0cacd6891e4f95"
+    },
+    "bl31": {
+      "url": "https://raw.githubusercontent.com/rockchip-linux/rkbin/4864ee05356b46444518e62f7214cadbc5e7ee03/bin/rk35/rk3588_bl31_v1.54.elf",
+      "sha256": "4d111f0c793035dba84b65cfa741665814ae134af8243c3bb8a87d55a0937bc3"
+    }
+  },
+  "profiles": {
+    "emmc": {
+      "uboot": {
+        "config": "uboot.config",
+        "dts": "rk3588-tvi2211r.dts",
+        "overlay": "uboot-overlay"
+      },
+      "linux": {
+        "config": "linux.config",
+        "dts": "rk3588-tvi2211r.dts",
+        "patches": [
+          "linux-brcmfmac.patch"
+        ]
+      },
+      "boot_fallback": "loader",
+      "device": "/dev/mmcblk0",
+      "capacity": 536870912,
+      "loader": {
+        "offset": 32768,
+        "length": 16744448,
+        "format": "rockchip-sd"
+      },
+      "environment": {
+        "offsets": [
+          16777216,
+          16908288
+        ],
+        "size": 131072
+      },
+      "recovery": {
+        "offset": 33554432,
+        "length": 234863616,
+        "label": "TVI2211R_REC",
+        "partition": 1
+      },
+      "system": {
+        "offset": 268435456,
+        "label": "TVI2211R_SYS"
+      },
+      "boot_order": [
+        "usb",
+        "sata",
+        "emmc"
+      ],
+      "recovery_args": "console=ttyS2,1500000n8 consoleblank=0 earlycon=uart8250,mmio32,0xfeb50000 loglevel=5 cma=128M",
+      "key": {
+        "type": "adc",
+        "channel": 1,
+        "minimum": 0,
+        "maximum": 128,
+        "samples": 5,
+        "delay_ms": 20,
+        "action": "host-or-recovery",
+        "usb_node": "/usb@fc000000",
+        "wait_ms": 2500
+      },
+      "firmware": {
+        "brcm/brcmfmac43430-sdio.bin": {
+          "url": "https://raw.githubusercontent.com/armbian/firmware/db8cc456dad5ad511b04f8a5130acda392cad20b/brcm/brcmfmac43430-sdio.bin",
+          "sha256": "93f3c40c94340c29a40714cb04e3e89974870fcae42a844b8a4544750159f40d"
+        },
+        "brcm/brcmfmac43430-sdio.clm_blob": {
+          "url": "https://raw.githubusercontent.com/armbian/firmware/db8cc456dad5ad511b04f8a5130acda392cad20b/brcm/brcmfmac43430-sdio.clm_blob",
+          "sha256": "3376b9c9b32d16bf762e21c7fafb665365070ae240d092498d0d1987c22022aa"
+        },
+        "brcm/brcmfmac43430-sdio.txt": {
+          "url": "https://raw.githubusercontent.com/armbian/firmware/db8cc456dad5ad511b04f8a5130acda392cad20b/brcm/brcmfmac43430-sdio.txt",
+          "sha256": "f7ab3c146da63cd41ab3bc3b07b748704b606372b36930652eef3a1507ae8d99"
+        },
+        "regulatory.db": {
+          "url": "https://git.kernel.org/pub/scm/linux/kernel/git/sforshee/wireless-regdb.git/plain/regulatory.db?id=68a8f2f89cc58989bf4c1ade4757b2d5b680127e",
+          "sha256": "31b14900eb290e982f52745deaec9b06dcaabb9293baf017c5118bfbef7d0a77"
+        },
+        "regulatory.db.p7s": {
+          "url": "https://git.kernel.org/pub/scm/linux/kernel/git/sforshee/wireless-regdb.git/plain/regulatory.db.p7s?id=68a8f2f89cc58989bf4c1ade4757b2d5b680127e",
+          "sha256": "c142d2782f9ef6962888e92820d290287f0be179b3f388b1d72b541691d39fc2"
+        }
+      },
+      "release_url": "https://api.github.com/repos/dqsq2e2/RKdev-boards/releases"
+    }
+  },
+  "rootfs_overlay": "rootfs",
+  "rootfs_packages": [
+    "dnsmasq",
+    "ethtool",
+    "hostapd",
+    "iproute2",
+    "iptables-legacy",
+    "iw",
+    "openssh-server",
+    "openssh-sftp-server",
+    "wireless-regdb",
+    "wpa_supplicant"
+  ]
+}

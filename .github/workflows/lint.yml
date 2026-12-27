@@ -32,6 +32,7 @@ jobs:
           - {board: firefly-itx-3588j, profile: emmc}
           - {board: seavo-cb-a01-a, profile: emmc}
           - {board: ctf3588, profile: emmc}
+          - {board: tvi2211r, profile: emmc}
     steps:
       - uses: actions/checkout@v4
         with:

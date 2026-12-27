@@ -1,0 +1,70 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+#include "rk3588-u-boot.dtsi"
+
+/ {
+	chosen {
+		u-boot,spl-boot-order = "same-as-spl", &sdhci;
+	};
+};
+
+&gpio0 {
+	bootph-pre-ram;
+};
+
+&gpio1 {
+	bootph-pre-ram;
+};
+
+&gpio4 {
+	bootph-pre-ram;
+	/delete-node/ hdmi0-enable-hog;
+};
+
+&vcc3v0_hub_en {
+	bootph-pre-ram;
+};
+
+&vcc3v0_hub {
+	bootph-pre-ram;
+};
+
+&vcc5v0_host_en {
+	bootph-pre-ram;
+};
+
+&vcc5v0_host {
+	bootph-pre-ram;
+};
+
+/* Keep USB0 available for RockUSB in U-Boot. Linux uses it as a host. */
+&usb_host0_xhci {
+	dr_mode = "peripheral";
+};
+
+&saradc {
+	/delete-property/ vref-supply;
+	vdd-microvolts = <1800000>;
+	status = "okay";
+};
+
+&sdio {
+	/* Wi-Fi is initialized when the recovery kernel starts. */
+	status = "disabled";
+};
+
+&sata0 {
+	phy-names = "sata-phy";
+	phys = <&combphy0_ps PHY_TYPE_SATA>;
+};
+
+&usb_host2_xhci {
+	status = "disabled";
+};
+
+&hdmi0 {
+	enable-gpios = <&gpio4 RK_PB1 GPIO_ACTIVE_HIGH>;
+};
+
+&vop {
+	u-boot,hdmi = <&hdmi0>;
+};
