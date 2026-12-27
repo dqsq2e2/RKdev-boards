@@ -3,4 +3,10 @@
 
 #include "rk3588-bdy-g98-rkdev.dtsi"
 
-/ { model = "BDY G98(ONLY SPI)"; };
+/ {
+	model = "BDY G98(ONLY SPI)";
+
+	aliases {
+		spi5 = &sfc;
+	};
+};
