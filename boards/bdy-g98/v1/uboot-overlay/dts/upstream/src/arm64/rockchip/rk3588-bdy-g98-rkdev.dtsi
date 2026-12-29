@@ -200,6 +200,8 @@
 		regulator-name = "vbus5v0_usb";
 		regulator-min-microvolt = <5000000>;
 		regulator-max-microvolt = <5000000>;
+		regulator-boot-on;
+		regulator-always-on;
 		vin-supply = <&vcc5v0_sys>;
 	};
 
@@ -213,6 +215,8 @@
 		regulator-min-microvolt = <5000000>;
 		regulator-max-microvolt = <5000000>;
 		regulator-name = "vcc5v0_otg";
+		regulator-boot-on;
+		regulator-always-on;
 		vin-supply = <&vcc5v0_sys>;
 		u-boot,dm-pre-reloc;
 	};
@@ -268,6 +272,17 @@
 		regulator-name = "vcc3v3_sd_s0";
 		vin-supply = <&vcc_3v3_s3>;
 	};
+
+	sata_pm_reset: regulator-sata-pm-reset {
+		compatible = "regulator-fixed";
+		enable-active-high;
+		gpio = <&gpio0 RK_PD5 GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&sata0_pm_reset>;
+		regulator-name = "sata_pm_reset";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+	};
 };
 
 
@@ -275,6 +290,12 @@
 	nvme {
 		nvme_power_en: nvme-power-en {
 			rockchip,pins = <3 RK_PD5 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+
+	sata {
+		sata0_pm_reset: sata0-pm-reset {
+			rockchip,pins = <0 RK_PD5 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
 	};
 
