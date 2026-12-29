@@ -7,6 +7,6 @@ runs:
     - uses: actions/checkout@v4
       with:
         repository: dqsq2e2/RKdev
-        ref: 7be810c4806a43519cf0a1429d09d7c09fd4a780
+        ref: a1facdb0ad099ac6d622183bb79e8deb8d19076f
         path: .rkdev
         persist-credentials: false
